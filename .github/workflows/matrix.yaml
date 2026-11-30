@@ -65,7 +65,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lsm_access_strategy: ["mmap", "pread"]
+        # Weaviate defaults to pread, so the mmap leg is no longer run.
+        # Add "mmap" back here to re-enable it.
+        lsm_access_strategy: ["pread"]
     uses: ./.github/workflows/tests.yaml
     with:
       lsm_access_strategy: ${{matrix.lsm_access_strategy}}
