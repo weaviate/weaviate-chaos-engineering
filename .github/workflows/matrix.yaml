@@ -12,6 +12,14 @@ on:
         required: false
         default: ''
         type: string
+      lsm_access_strategy:
+        description: "LSM access strategy for Weaviate (PERSISTENCE_LSM_ACCESS_STRATEGY). Weaviate defaults to pread; pick mmap to test the legacy path."
+        required: false
+        default: 'pread'
+        type: choice
+        options:
+          - pread
+          - mmap
       issue_number:
         description: "Optional: The issue number to update in the QA project board"
         type: string
@@ -62,15 +70,10 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    strategy:
-      fail-fast: false
-      matrix:
-        # Weaviate defaults to pread, so the mmap leg is no longer run.
-        # Add "mmap" back here to re-enable it.
-        lsm_access_strategy: ["pread"]
     uses: ./.github/workflows/tests.yaml
     with:
-      lsm_access_strategy: ${{matrix.lsm_access_strategy}}
+      # Scheduled runs have no inputs, so fall back to pread (Weaviate's default).
+      lsm_access_strategy: ${{ inputs.lsm_access_strategy || 'pread' }}
       weaviate_version: ${{ github.event_name == 'schedule' && 'nightly' || inputs.weaviate_version || '1.27.2' }}
       weaviate_real_version: ${{ needs.weaviate-version-information.outputs.real_version }}
       async_indexing: "true"
