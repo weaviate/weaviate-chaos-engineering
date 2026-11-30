@@ -1440,8 +1440,8 @@ jobs:
     name: Namespace graduation (backup/restore migration + rf=1->3 scale-out)
     runs-on: ubicloud-standard-8
     needs: [newer-or-equal-than-1_38, newer-or-equal-than-1_39_10]
-    # The namespace compose files do not read PERSISTENCE_LSM_ACCESS_STRATEGY, so the two matrix
-    # legs (mmap, pread) would provision identical clusters. Run only the pread leg.
+    # The namespace compose files do not read PERSISTENCE_LSM_ACCESS_STRATEGY, so an mmap run
+    # would provision the same cluster as a pread run. Only run it when the strategy is pread.
     if: ${{ (needs.newer-or-equal-than-1_38.outputs.check == 'true') && (inputs.lsm_access_strategy == 'pread') && (github.event.inputs.test_to_run == 'namespace-graduation' || github.event.inputs.test_to_run == '') }}
     timeout-minutes: 60
     env:
