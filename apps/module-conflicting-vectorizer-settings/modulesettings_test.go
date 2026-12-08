@@ -2,7 +2,9 @@ package modulesettings
 
 import (
 	"context"
+	"strings"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/require"
 	wvt "github.com/weaviate/weaviate-go-client/v5/weaviate"
@@ -39,6 +41,30 @@ func getClientConfig() wvt.Config {
 	}
 }
 
+// createClass retries the transient error returned when a schema write is
+// forwarded to a RAFT leader whose connection is being re-established right
+// after a cluster restart.
+func createClass(ctx context.Context, t *testing.T, client *wvt.Client, class *models.Class) {
+	t.Helper()
+	var err error
+	for attempt := 1; attempt <= 5; attempt++ {
+		err = client.Schema().ClassCreator().WithClass(class).Do(ctx)
+		if err == nil {
+			return
+		}
+		// a previous attempt may have been applied despite returning an error
+		if attempt > 1 && strings.Contains(err.Error(), "already exists") {
+			return
+		}
+		if !strings.Contains(err.Error(), "client connection is closing") {
+			break
+		}
+		t.Logf("create class %s attempt %d failed, retrying: %v", class.Class, attempt, err)
+		time.Sleep(time.Second)
+	}
+	require.NoError(t, err)
+}
+
 func TestDeleteAllClasses(t *testing.T) {
 	ctx := context.Background()
 	client, err := wvt.NewClient(getClientConfig())
@@ -73,8 +99,7 @@ func TestModuleSettings_v1_20(t *testing.T) {
 		},
 	}
 
-	err = client.Schema().ClassCreator().WithClass(testSchema).Do(ctx)
-	require.NoError(t, err)
+	createClass(ctx, t, client, testSchema)
 
 	testSchema = &models.Class{
 		Class: TestCohere,
@@ -94,8 +119,7 @@ func TestModuleSettings_v1_20(t *testing.T) {
 		},
 	}
 
-	err = client.Schema().ClassCreator().WithClass(testSchema).Do(ctx)
-	require.NoError(t, err)
+	createClass(ctx, t, client, testSchema)
 
 	testSchema = &models.Class{
 		Class: TestHF,
@@ -115,8 +139,7 @@ func TestModuleSettings_v1_20(t *testing.T) {
 		},
 	}
 
-	err = client.Schema().ClassCreator().WithClass(testSchema).Do(ctx)
-	require.NoError(t, err)
+	createClass(ctx, t, client, testSchema)
 }
 
 func TestModuleNamedVectorsSettings_v1_24(t *testing.T) {
@@ -148,8 +171,7 @@ func TestModuleNamedVectorsSettings_v1_24(t *testing.T) {
 		},
 	}
 
-	err = client.Schema().ClassCreator().WithClass(testSchema).Do(ctx)
-	require.NoError(t, err)
+	createClass(ctx, t, client, testSchema)
 
 	testSchema = &models.Class{
 		Class: TestOpenAI_nv2,
@@ -175,8 +197,7 @@ func TestModuleNamedVectorsSettings_v1_24(t *testing.T) {
 		},
 	}
 
-	err = client.Schema().ClassCreator().WithClass(testSchema).Do(ctx)
-	require.NoError(t, err)
+	createClass(ctx, t, client, testSchema)
 
 	testSchema = &models.Class{
 		Class: TestCohere_nv,
@@ -201,8 +222,7 @@ func TestModuleNamedVectorsSettings_v1_24(t *testing.T) {
 		},
 	}
 
-	err = client.Schema().ClassCreator().WithClass(testSchema).Do(ctx)
-	require.NoError(t, err)
+	createClass(ctx, t, client, testSchema)
 
 	testSchema = &models.Class{
 		Class: TestCohere_nv2,
@@ -228,8 +248,7 @@ func TestModuleNamedVectorsSettings_v1_24(t *testing.T) {
 		},
 	}
 
-	err = client.Schema().ClassCreator().WithClass(testSchema).Do(ctx)
-	require.NoError(t, err)
+	createClass(ctx, t, client, testSchema)
 
 	testSchema = &models.Class{
 		Class: TestHF_nv,
@@ -254,8 +273,7 @@ func TestModuleNamedVectorsSettings_v1_24(t *testing.T) {
 		},
 	}
 
-	err = client.Schema().ClassCreator().WithClass(testSchema).Do(ctx)
-	require.NoError(t, err)
+	createClass(ctx, t, client, testSchema)
 
 	testSchema = &models.Class{
 		Class: TestHF_nv2,
@@ -281,8 +299,7 @@ func TestModuleNamedVectorsSettings_v1_24(t *testing.T) {
 		},
 	}
 
-	err = client.Schema().ClassCreator().WithClass(testSchema).Do(ctx)
-	require.NoError(t, err)
+	createClass(ctx, t, client, testSchema)
 }
 
 func TestModuleNamedVectorsSettings_v1_27(t *testing.T) {
@@ -314,8 +331,7 @@ func TestModuleNamedVectorsSettings_v1_27(t *testing.T) {
 		},
 	}
 
-	err = client.Schema().ClassCreator().WithClass(testSchema).Do(ctx)
-	require.NoError(t, err)
+	createClass(ctx, t, client, testSchema)
 
 	testSchema = &models.Class{
 		Class: TestWeaviate_nv2,
@@ -342,8 +358,7 @@ func TestModuleNamedVectorsSettings_v1_27(t *testing.T) {
 		},
 	}
 
-	err = client.Schema().ClassCreator().WithClass(testSchema).Do(ctx)
-	require.NoError(t, err)
+	createClass(ctx, t, client, testSchema)
 
 	testSchema = &models.Class{
 		Class: TestJinaAI,
@@ -368,8 +383,7 @@ func TestModuleNamedVectorsSettings_v1_27(t *testing.T) {
 		},
 	}
 
-	err = client.Schema().ClassCreator().WithClass(testSchema).Do(ctx)
-	require.NoError(t, err)
+	createClass(ctx, t, client, testSchema)
 }
 
 func TestModuleNamedVectorsSettings_v1_32(t *testing.T) {
@@ -411,8 +425,7 @@ func TestModuleNamedVectorsSettings_v1_32(t *testing.T) {
 		},
 	}
 
-	err = client.Schema().ClassCreator().WithClass(testSchema).Do(ctx)
-	require.NoError(t, err)
+	createClass(ctx, t, client, testSchema)
 
 	testSchema = &models.Class{
 		Class: TestMV_Cohere,
@@ -444,8 +457,7 @@ func TestModuleNamedVectorsSettings_v1_32(t *testing.T) {
 		},
 	}
 
-	err = client.Schema().ClassCreator().WithClass(testSchema).Do(ctx)
-	require.NoError(t, err)
+	createClass(ctx, t, client, testSchema)
 
 	testSchema = &models.Class{
 		Class: TestMV_Cohere_factor3,
@@ -481,8 +493,7 @@ func TestModuleNamedVectorsSettings_v1_32(t *testing.T) {
 		},
 	}
 
-	err = client.Schema().ClassCreator().WithClass(testSchema).Do(ctx)
-	require.NoError(t, err)
+	createClass(ctx, t, client, testSchema)
 
 	class, err := client.Schema().ClassGetter().WithClassName(testSchema.Class).Do(ctx)
 	require.NoError(t, err)

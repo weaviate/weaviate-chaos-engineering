@@ -38,7 +38,9 @@ services:
       DISABLE_TELEMETRY: '${DISABLE_TELEMETRY:-true}'
       TELEMETRY_URL: 'http://telemetry-sink:8080/weaviate-telemetry'
   weaviate-1:
-    depends_on: [telemetry-sink]
+    # weaviate-1 joins the cluster through weaviate-0 only once at startup, and
+    # with RAFT_BOOTSTRAP_EXPECT=3 a missed join keeps the cluster from forming
+    depends_on: [telemetry-sink, weaviate-0]
     init: true
     command:
       - --host
@@ -78,7 +80,9 @@ services:
       DISABLE_TELEMETRY: '${DISABLE_TELEMETRY:-true}'
       TELEMETRY_URL: 'http://telemetry-sink:8080/weaviate-telemetry'
   weaviate-2:
-    depends_on: [telemetry-sink]
+    # weaviate-2 joins the cluster through weaviate-0 only once at startup, and
+    # with RAFT_BOOTSTRAP_EXPECT=3 a missed join keeps the cluster from forming
+    depends_on: [telemetry-sink, weaviate-0]
     init: true
     command:
       - --host
