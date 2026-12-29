@@ -21,8 +21,9 @@ import (
 )
 
 var (
-	versions       []string
-	objectsCreated = 0
+	versions         []string
+	objectsCreated   = 0
+	verifyRetryDelay = time.Second
 )
 
 func main() {
@@ -125,10 +126,13 @@ func do(ctx context.Context, client *weaviate.Client, c *cluster) (*cluster, err
 			return c, fmt.Errorf("import for version: %w", err)
 		}
 
-		backoff.Retry(
+		err := backoff.Retry(
 			func() error { return verify(ctx, client, i) },
-			backoff.WithMaxRetries(backoff.NewConstantBackOff(1*time.Second), 15),
+			backoff.WithMaxRetries(backoff.NewConstantBackOff(verifyRetryDelay), 15),
 		)
+		if err != nil {
+			return c, fmt.Errorf("verify %s: %w", version, err)
+		}
 
 		previousVersion = version
 	}
