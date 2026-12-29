@@ -44,13 +44,11 @@ jobs:
     outputs:
       real_version: ${{ steps.weaviate-version-from-image.outputs.weaviate_version }}
     steps:
-      - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
-        with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
       - uses: actions/checkout@v5
+      - name: Login to Docker Hub
+        uses: ./.github/actions/docker-hub-login
+        with:
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Download the Weaviate image, with retries
         run: ./pull_image.sh "docker.io/semitechnologies/weaviate:$WEAVIATE_VERSION"
       - name: Retrieve the weaviate version from the image
@@ -290,11 +288,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./filter_memory_leak.sh
   ann-benchmarks-sift-aws:
@@ -313,11 +309,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - id: 'gcs_auth'
         name: 'Authenticate to Google Cloud (Workload Identity Federation)'
         uses: 'google-github-actions/auth@v3'
@@ -355,11 +349,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - id: 'gcs_auth'
         name: 'Authenticate to Google Cloud (Workload Identity Federation)'
         uses: 'google-github-actions/auth@v3'
@@ -398,11 +390,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - id: 'gcs_auth'
         name: 'Authenticate to Google Cloud (Workload Identity Federation)'
         uses: 'google-github-actions/auth@v3'
@@ -442,11 +432,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - id: 'gcs_auth'
         name: 'Authenticate to Google Cloud (Workload Identity Federation)'
         uses: 'google-github-actions/auth@v3'
@@ -485,11 +473,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - id: 'gcs_auth'
         name: 'Authenticate to Google Cloud (Workload Identity Federation)'
         uses: 'google-github-actions/auth@v3'
@@ -529,11 +515,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - id: 'gcs_auth'
         name: 'Authenticate to Google Cloud (Workload Identity Federation)'
         uses: 'google-github-actions/auth@v3'
@@ -574,11 +558,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - id: 'gcs_auth'
         name: 'Authenticate to Google Cloud (Workload Identity Federation)'
         uses: 'google-github-actions/auth@v3'
@@ -625,11 +607,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - id: 'gcs_auth'
         name: 'Authenticate to Google Cloud (Workload Identity Federation)'
         uses: 'google-github-actions/auth@v3'
@@ -667,11 +647,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - id: 'gcs_auth'
         name: 'Authenticate to Google Cloud (Workload Identity Federation)'
         uses: 'google-github-actions/auth@v3'
@@ -711,11 +689,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - id: 'gcs_auth'
         name: 'Authenticate to Google Cloud (Workload Identity Federation)'
         uses: 'google-github-actions/auth@v3'
@@ -764,11 +740,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - id: 'gcs_auth'
         name: 'Authenticate to Google Cloud (Workload Identity Federation)'
         uses: 'google-github-actions/auth@v3'
@@ -808,11 +782,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - id: 'gcs_auth'
         name: 'Authenticate to Google Cloud (Workload Identity Federation)'
         uses: 'google-github-actions/auth@v3'
@@ -852,11 +824,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - id: 'gcs_auth'
         name: 'Authenticate to Google Cloud (Workload Identity Federation)'
         uses: 'google-github-actions/auth@v3'
@@ -896,11 +866,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - id: 'gcs_auth'
         name: 'Authenticate to Google Cloud (Workload Identity Federation)'
         uses: 'google-github-actions/auth@v3'
@@ -948,11 +916,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - id: 'gcs_auth'
         name: 'Authenticate to Google Cloud (Workload Identity Federation)'
         uses: 'google-github-actions/auth@v3'
@@ -1003,11 +969,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - id: 'gcs_auth'
         name: 'Authenticate to Google Cloud (Workload Identity Federation)'
         uses: 'google-github-actions/auth@v3'
@@ -1052,11 +1016,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - id: 'gcs_auth'
         name: 'Authenticate to Google Cloud (Workload Identity Federation)'
         uses: 'google-github-actions/auth@v3'
@@ -1106,11 +1068,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./batch_import_many_classes.sh
   upgrade-journey:
@@ -1136,11 +1096,9 @@ jobs:
         with:
           go-version: '1.24'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -1167,11 +1125,9 @@ jobs:
         with:
           go-version: '1.24'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -1192,11 +1148,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       #- name: Setup tmate session
       #uses: mxschmitt/action-tmate@v3
       - name: Run chaos test
@@ -1217,11 +1171,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./replication_importing_with_backup.sh
   replication-tunable-consistency:
@@ -1240,11 +1192,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./replication_tunable_consistency.sh
   counting-while-compacting:
@@ -1263,11 +1213,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./counting_while_compacting.sh
   compaction-and-cleanup:
@@ -1286,11 +1234,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./compaction_and_cleanup.sh
   segfault-on-batch-ref:
@@ -1309,11 +1255,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./segfault_batch_ref.sh
   import-with-kills:
@@ -1332,11 +1276,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./import_while_crashing.sh
   heavy-imports-crashing:
@@ -1355,11 +1297,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./import_while_crashing_no_vector.sh
   segfault-filtered-search:
@@ -1378,11 +1318,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./segfault_filtered_vector_search.sh
   backup-restore-crud:
@@ -1401,11 +1339,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./backup_and_restore_crud.sh
   backup-restore-crud-multi-node:
@@ -1424,11 +1360,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./backup_and_restore_multi_node_crud.sh
   backup-restore-node-mapping:
@@ -1442,11 +1376,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./backup_and_restore_node_mapping.sh
   backup-restore-version-compat:
@@ -1465,11 +1397,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./backup_and_restore_version_compatibility.sh
   namespace-graduation:
@@ -1486,11 +1416,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test (custom role present)
         run: ./namespace_graduation.sh
       # The real Free-Tier default: the graduating namespace owns no custom role, its keys hold
@@ -1518,11 +1446,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./compare_recall_after_restart.sh
   concurrent-read-write:
@@ -1541,11 +1467,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./concurrent_inverted_index_read_write.sh
   consecutive-create-update:
@@ -1564,11 +1488,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./consecutive_create_and_update_operations.sh
   batch-insert-mismatch:
@@ -1587,11 +1509,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./consecutive_create_and_update_operations.sh
   rest-patch-restart:
@@ -1610,11 +1530,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./rest_patch_stops_working_after_restart.sh
   delete-recreate-updates:
@@ -1633,11 +1551,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./delete_and_recreate_class.sh
   deletes-with_node-out-of-sync:
@@ -1652,11 +1568,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./deletes_with_node_out_of_sync.sh
   geo-crash:
@@ -1676,11 +1590,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./geo_crash.sh
   compaction-roaringset:
@@ -1699,11 +1611,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./compaction_roaringset.sh
   multi-node-references:
@@ -1722,11 +1632,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./multi_node_ref_imports.sh
   multi-tenancy-concurrent-imports:
@@ -1745,11 +1653,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       # Without this the submodule clone is unauthenticated and shares a 60/hour limit per egress IP.
       - name: Authenticate github.com clones
         env:
@@ -1774,11 +1680,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       # Without this the submodule clone is unauthenticated and shares a 60/hour limit per egress IP.
       - name: Authenticate github.com clones
         env:
@@ -1803,11 +1707,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       # Without this the submodule clone is unauthenticated and shares a 60/hour limit per egress IP.
       - name: Authenticate github.com clones
         env:
@@ -1831,11 +1733,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./goroutine_leak_on_class_delete.sh
   bm25_corruption:
@@ -1854,11 +1754,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./bm25_corruption.sh
   backup_and_flush:
@@ -1878,11 +1776,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./backup_and_flush.sh
   backup_and_restore_out_of_sync:
@@ -1902,11 +1798,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./backup_and_restore_multi_node_out_of_sync.sh
   # Commented only because this chaos pipeline was able to interrupt save operation
@@ -1920,11 +1814,9 @@ jobs:
   #   steps:
   #     - uses: actions/checkout@v5
   #     - name: Login to Docker Hub
-  #       uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-  #       env:
-  #         DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+  #       uses: ./.github/actions/docker-hub-login
   #       with:
-  #         username: semitechnologies  # the Docker Hub org; OIDC needs no password
+  #         connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
   #     - name: Run chaos test
   #       run: ./compare_rest_graphql_while_crashing.sh
   upgrade-journey-single-node-cluster:
@@ -1945,11 +1837,9 @@ jobs:
         with:
           go-version: '1.20'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./upgrade_single_node_journey.sh
   upgrade-journey-raft:
@@ -1975,11 +1865,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Install python dependencies
         run: |
           cd apps/upgrade-journey-raft
@@ -2080,11 +1968,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Install python dependencies
         run: |
           cd apps/upgrade-journey-raft
@@ -2197,11 +2083,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Install python dependencies
         run: |
           cd apps/upgrade-journey-raft
@@ -2264,11 +2148,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       # Get previous minor version for standard upgrade/downgrade
       # BEAWARE: This action sets up its own Python environment, so we need to install dependencies again.
       # Run it before installing dependencies.
@@ -2473,11 +2355,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./async_repair.sh
   update-stability:
@@ -2504,11 +2384,9 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         run: ./update_stability.sh
   debug-reindexing-endpoint-journey-tests:
@@ -2523,11 +2401,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
@@ -2547,11 +2423,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
@@ -2571,11 +2445,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
@@ -2601,11 +2473,9 @@ jobs:
         with:
           go-version: '1.24'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -2628,11 +2498,9 @@ jobs:
         with:
           go-version: '1.24'
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Run chaos test
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -2650,11 +2518,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
@@ -2675,11 +2541,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
@@ -2700,11 +2564,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
@@ -2730,11 +2592,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Spin-up 3 node cluster
         uses: weaviate/weaviate-local-k8s@v2
         with:
@@ -2759,11 +2619,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Spin-up 3 node cluster
         uses: weaviate/weaviate-local-k8s@v2
         with:
@@ -2785,11 +2643,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
@@ -2822,11 +2678,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
@@ -2863,11 +2717,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
@@ -2953,11 +2805,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Install python dependencies
         run: |
           cd apps/mt-tenant-activation-latency
@@ -3035,11 +2885,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Install python dependencies
         run: |
           cd apps/restart-highly-available-qps-benchmark
@@ -3119,11 +2967,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        env:
-          DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+        uses: ./.github/actions/docker-hub-login
         with:
-          username: semitechnologies  # the Docker Hub org; OIDC needs no password
+          connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Install python dependencies
         run: |
           cd apps/restart-highly-available-qps-benchmark

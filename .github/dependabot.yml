@@ -10,7 +10,9 @@ updates:
     schedule:
       interval: "weekly"
   - package-ecosystem: github-actions
-    directory: /
+    directories:
+      - /  # only covers .github/workflows
+      - /.github/actions/*
     groups:
       github-actions:
         patterns:
