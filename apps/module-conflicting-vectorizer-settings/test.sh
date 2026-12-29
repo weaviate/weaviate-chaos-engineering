@@ -38,15 +38,11 @@ function wait_weaviate() {
 }
 
 # cluster_is_stable succeeds when all nodes agree on a single RAFT leader and
-# every node sees all 3 nodes as HEALTHY. Pre-RAFT versions (no statistics
-# endpoint) are only checked with /ready.
+# every node sees all 3 nodes as HEALTHY.
 function cluster_is_stable() {
   local resp code
   resp=$(curl -s -w '\n%{http_code}' localhost:8080/v1/cluster/statistics) || return 1
   code=${resp##*$'\n'}
-  if [[ "$code" == "404" ]]; then
-    return 0
-  fi
   [[ "$code" == "200" ]] || return 1
   jq -e '.synchronized == true
     and (.statistics | length) == 3
@@ -156,8 +152,8 @@ trap collect_logs EXIT
 
 prepare
 
-run_tests 1.20.0 TestModuleSettings_v1_20
-run_tests 1.24.0 TestModuleNamedVectorsSettings_v1_24
+# keep 1.25.0: later 1.25 patches store the module defaults this test expects to be missing
+run_tests 1.25.0 'TestModuleSettings_v1_25|TestModuleNamedVectorsSettings_v1_25'
 run_tests 1.27.0 TestModuleNamedVectorsSettings_v1_27
 run_tests 1.32.6 TestModuleNamedVectorsSettings_v1_32
 run_tests $WEAVIATE_VERSION TestUpdateCollection false
