@@ -2,6 +2,8 @@
 
 set -e
 
+source "$(dirname "${BASH_SOURCE[0]}")/docker_retry.sh"
+
 function wait_weaviate_cluster() {
   echo "Wait for Weaviate to be ready"
   local node1_ready=false

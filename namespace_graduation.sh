@@ -15,6 +15,8 @@
 
 set -euo pipefail
 
+source "$(dirname "${BASH_SOURCE[0]}")/docker_retry.sh"
+
 MODE="${1:-journey}"
 
 # Both compose files interpolate this into their image tag; the app receives the same value and

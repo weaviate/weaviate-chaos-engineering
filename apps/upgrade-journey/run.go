@@ -13,6 +13,7 @@ import (
 
 	"github.com/cenkalti/backoff/v4"
 	"github.com/google/uuid"
+	"github.com/testcontainers/testcontainers-go"
 	"github.com/weaviate/weaviate-go-client/v5/weaviate"
 	"github.com/weaviate/weaviate-go-client/v5/weaviate/filters"
 	"github.com/weaviate/weaviate-go-client/v5/weaviate/graphql"
@@ -47,6 +48,10 @@ func main() {
 		log.Fatal(err)
 	}
 
+	if err := pullImage(ctx, testcontainers.ReaperDefaultImage); err != nil {
+		log.Fatal(err)
+	}
+
 	// sink first, so the version probe below has somewhere local to push to
 	c := newCluster(numNodes)
 	if err := c.startNetwork(ctx); err != nil {
@@ -73,17 +78,23 @@ func main() {
 	client := weaviate.New(cfg)
 
 	if cluster, err := do(ctx, client, c); err != nil {
-		ctx := context.Background()
-		for _, c := range cluster.containers {
-			logReader, logErr := c.Logs(ctx)
-			if logErr != nil {
-				name, _ := c.Name(ctx)
-				log.Printf("can't get container %s logs, err: %v", name, logErr)
-				continue
-			}
-			io.Copy(os.Stdout, logReader)
-		}
+		printLogs(context.Background(), cluster.containers)
 		log.Fatal(err)
+	}
+}
+
+func printLogs(ctx context.Context, containers []testcontainers.Container) {
+	for _, c := range containers {
+		if c == nil {
+			continue // its start failed or was not reached
+		}
+		logReader, logErr := c.Logs(ctx)
+		if logErr != nil {
+			name, _ := c.Name(ctx)
+			log.Printf("can't get container %s logs, err: %v", name, logErr)
+			continue
+		}
+		io.Copy(os.Stdout, logReader)
 	}
 }
 
@@ -566,6 +577,11 @@ func importSourceObject(ctx context.Context, client *weaviate.Client,
 }
 
 func startOrUpgrade(ctx context.Context, c *cluster, i int, version string) error {
+	// The download runs first, so that no node is stopped while it is retried.
+	if err := pullImage(ctx, weaviateImage(version)); err != nil {
+		return err
+	}
+
 	if i == 0 {
 		return c.startAllNodes(ctx, version)
 	}

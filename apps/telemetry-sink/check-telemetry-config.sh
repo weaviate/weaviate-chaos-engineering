@@ -21,6 +21,8 @@ SINK = "telemetry-sink"
 SKIP = ("vendor/", "multi-tenancy-load-test/")
 # an image reference, not a beacon url such as weaviate://localhost/Thing/id
 IMAGE = re.compile(r"""[/"'\s]weaviate:[^/\s"']+""")
+# pull_image.sh downloads the image it is given and starts nothing
+DOWNLOAD = re.compile(r"pull_image\.sh +\S+")
 URL = re.compile(r"""TELEMETRY_URL['"]?\s*[:=]\s*['"]?(\S*?://\S*?)['"\s,}]""", re.I)
 OFF = re.compile(r"""DISABLE_TELEMETRY['"]?\s*[:=]\s*['"]?(false|0|off)\b""", re.I)
 
@@ -136,11 +138,13 @@ for path in subprocess.run(["git", "ls-files"], capture_output=True, text=True).
     if had_service:
         continue
 
-    # 2. any other shape naming a weaviate image has to mention telemetry
-    if IMAGE.search(src):
+    # 2. any other shape naming a weaviate image has to mention telemetry. So does a go
+    # file that starts a container, since the image name can come from another file
+    starts_container = path.endswith(".go") and "testcontainers.GenericContainer(" in src
+    if starts_container or IMAGE.search(DOWNLOAD.sub("", src)):
         sources.add(path)
         if "TELEMETRY" not in src:
-            bad.append(f"{path}: names a weaviate image but never mentions telemetry")
+            bad.append(f"{path}: may start weaviate but never mentions telemetry")
 
     # 3. a literal url must be the local sink
     for url in URL.findall(src):

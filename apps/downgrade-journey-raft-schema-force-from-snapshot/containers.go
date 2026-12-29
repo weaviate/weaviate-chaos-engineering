@@ -6,6 +6,7 @@ import (
 	"io"
 	"log"
 	"os"
+	"os/exec"
 	"path"
 	"strings"
 	"time"
@@ -108,13 +109,12 @@ func (c *cluster) startWeaviateNode(ctx context.Context, nodeId int, version str
 	}
 
 	containerLogger := stdoutLogConsumer{}
-	image := fmt.Sprintf("semitechnologies/weaviate:%s", version)
 	container, err := testcontainers.GenericContainer(ctx, testcontainers.GenericContainerRequest{
 		Logger: log.Default(),
 		ContainerRequest: testcontainers.ContainerRequest{
 			Name:         fmt.Sprintf("%s-%d", c.hostname(nodeId), counter),
 			Hostname:     c.hostname(nodeId),
-			Image:        image,
+			Image:        weaviateImage(version),
 			Cmd:          []string{"--host", "0.0.0.0", "--port", "8080", "--scheme", "http"},
 			Networks:     []string{c.networkName},
 			ExposedPorts: []string{fmt.Sprintf("%d:8080", 8080+nodeId)},
@@ -166,6 +166,21 @@ func (c *cluster) startWeaviateNode(ctx context.Context, nodeId int, version str
 	}
 
 	return container, nil
+}
+
+func weaviateImage(version string) string {
+	return fmt.Sprintf("semitechnologies/weaviate:%s", version)
+}
+
+// pullImage retries a failed download. testcontainers gives up on the first HTTP
+// 500, which the Docker daemon answers when it cannot reach Docker Hub.
+func pullImage(ctx context.Context, image string) error {
+	cmd := exec.CommandContext(ctx, "../../pull_image.sh", image)
+	cmd.Stdout, cmd.Stderr = os.Stdout, os.Stderr
+	if err := cmd.Run(); err != nil {
+		return fmt.Errorf("pull %s: %w", image, err)
+	}
+	return nil
 }
 
 func (c *cluster) hostname(nodeId int) string {

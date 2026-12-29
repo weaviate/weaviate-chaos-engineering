@@ -2,6 +2,8 @@
 
 set -eou pipefail
 
+source "$(dirname "${BASH_SOURCE[0]}")/../../docker_retry.sh"
+
 function echo_green() {
   green='\033[0;32m'
   nc='\033[0m'

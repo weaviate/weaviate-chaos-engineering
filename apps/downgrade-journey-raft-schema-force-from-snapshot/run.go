@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/cenkalti/backoff/v4"
+	"github.com/testcontainers/testcontainers-go"
 	"github.com/weaviate/weaviate-go-client/v5/weaviate"
 	"github.com/weaviate/weaviate/entities/models"
 )
@@ -41,6 +42,10 @@ func main() {
 	var err error
 	numNodes, err := strconv.Atoi(nodes)
 	if err != nil {
+		log.Fatal(err)
+	}
+
+	if err := pullImage(ctx, testcontainers.ReaperDefaultImage); err != nil {
 		log.Fatal(err)
 	}
 
@@ -292,6 +297,11 @@ func createTenants(ctx context.Context, client *weaviate.Client, className, tena
 }
 
 func startOrUpgrade(ctx context.Context, c *cluster, i int, version string) error {
+	// The download runs first, so that no node is stopped while it is retried.
+	if err := pullImage(ctx, weaviateImage(version)); err != nil {
+		return err
+	}
+
 	if i == 0 {
 		return c.startAllNodes(ctx, version)
 	}

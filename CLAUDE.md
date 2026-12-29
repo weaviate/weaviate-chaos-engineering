@@ -6,6 +6,7 @@ Chaos engineering tests for Weaviate - testing crash recovery, data integrity, a
 
 - **Root shell scripts** (e.g., `import_while_crashing.sh`) - main test entry points
 - **`common.sh`** - shared functions: `wait_weaviate`, `shutdown`, `logs`, `wait_for_indexing`
+- **`docker_retry.sh`** - retries image downloads and builds, never a test; source it in any script that does not source `common.sh`, and `docker pull` an image before a `docker run` that would download it
 - **`apps/`** - Docker-based helper apps (importers, chaotic-killer, etc.)
 - **`apps/weaviate/docker-compose*.yml`** - various Weaviate cluster configurations
 

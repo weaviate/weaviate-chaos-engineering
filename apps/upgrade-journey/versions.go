@@ -217,7 +217,11 @@ func (s semverList) toStringList() []string {
 
 // Spawn a Weaviate container to get the version as it is not possible to infer the version from the container image
 func getTargetVersion(ctx context.Context, cl *cluster, version string) (string, error) {
-	weaviateImage := fmt.Sprintf("semitechnologies/weaviate:%s", version)
+	image := weaviateImage(version)
+	if err := pullImage(ctx, image); err != nil {
+		return "", err
+	}
+
 	telemetryDisable, telemetryPush := telemetryFor(version)
 	env := map[string]string{
 		"AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED": "true",
@@ -232,7 +236,7 @@ func getTargetVersion(ctx context.Context, cl *cluster, version string) (string,
 		"TELEMETRY_URL":             telemetryPush,
 	}
 	req := testcontainers.ContainerRequest{
-		Image:        weaviateImage,
+		Image:        image,
 		ExposedPorts: []string{"8080/tcp"},
 		Networks:     []string{cl.networkName},
 		Env:          env,

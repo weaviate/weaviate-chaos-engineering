@@ -50,6 +50,9 @@ jobs:
           DOCKERHUB_OIDC_CONNECTIONID: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
         with:
           username: semitechnologies  # the Docker Hub org; OIDC needs no password
+      - uses: actions/checkout@v5
+      - name: Download the Weaviate image, with retries
+        run: ./pull_image.sh "docker.io/semitechnologies/weaviate:$WEAVIATE_VERSION"
       - name: Retrieve the weaviate version from the image
         uses: weaviate/github-common-actions/.github/actions/weaviate-version-in-image@main
         id: weaviate-version-from-image

@@ -2,6 +2,8 @@
 
 set -e
 
+source "$(dirname "${BASH_SOURCE[0]}")/docker_retry.sh"
+
 ############################################
 ############# To test locally ##############
 # export WEAVIATE_VERSION="1.26.1"
@@ -17,7 +19,11 @@ set -e
 
 dataset=${DATASET:-"dbpedia-100k-openai-ada002-angular"}
 
+benchmarker_image="semitechnologies/weaviate-benchmarker:v2.2.3"
+
 export COMPOSE="apps/weaviate-no-restart-on-crash/docker-compose.yml"
+
+docker pull --quiet "$benchmarker_image"
 
 echo "Starting Weaviate..."
 docker compose -f $COMPOSE up -d
@@ -46,7 +52,7 @@ docker run --network host -t -v "$PWD/results:/app/results" -v "$PWD/datasets:/a
   -e "UPDATE_ITERATIONS=$UPDATE_ITERATIONS" \
   -e "REQUIRED_RECALL=$REQUIRED_RECALL" \
   -e "WEAVIATE_URL=localhost" \
-  semitechnologies/weaviate-benchmarker:v2.2.3 /app/scripts/shell/update_stability.sh
+  "$benchmarker_image" /app/scripts/shell/update_stability.sh
 
 echo "Stopping Weaviate..."
 docker compose -f $COMPOSE down
