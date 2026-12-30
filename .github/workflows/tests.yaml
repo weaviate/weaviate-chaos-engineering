@@ -58,12 +58,14 @@ jobs:
         with:
           connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Download the Weaviate image, with retries
-        run: ./pull_image.sh "docker.io/semitechnologies/weaviate:$WEAVIATE_VERSION"
+        run: ./pull_image.sh "${WEAVIATE_REPO:-docker.io/semitechnologies/weaviate}:$WEAVIATE_VERSION"
       - name: Retrieve the weaviate version from the image
         uses: weaviate/github-common-actions/.github/actions/weaviate-version-in-image@main
         id: weaviate-version-from-image
         with:
           image_tag: ${{ env.WEAVIATE_VERSION }}
+          # the repo the caller found the tag in; empty makes the action look it up
+          registry: ${{ env.WEAVIATE_REPO }}
   equal-to-1_24:
     name: "Check if the version is equal to 1.24"
     needs: real-version-in-tag

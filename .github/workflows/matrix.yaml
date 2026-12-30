@@ -58,13 +58,34 @@ jobs:
         uses: ./.github/actions/docker-hub-login
         with:
           connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
+      - name: Find the image repository
+        id: repo
+        # Releases are in semitechnologies/weaviate, branch and PR images in
+        # semitechnologies/weaviate-dev. A branch image from before weaviate-dev existed is
+        # only in the release repo, so a tag weaviate-dev does not have falls back to it.
+        # Any other failure to look the tag up is an error: guessing could test an old image.
+        run: |
+          repo=$(WEAVIATE_REPO=semitechnologies/weaviate-dev apps/weaviate/weaviate_repo.sh "$weaviate_version")
+          if [ "$repo" != semitechnologies/weaviate ]; then
+            if out=$(docker manifest inspect "docker.io/$repo:$weaviate_version" 2>&1 >/dev/null); then
+              :
+            elif grep -qi 'no such manifest\|manifest unknown\|not found' <<<"$out"; then
+              repo=semitechnologies/weaviate
+            else
+              echo "::error::Cannot tell which repo has $weaviate_version: $out"
+              exit 1
+            fi
+          fi
+          echo "Weaviate image repository: docker.io/$repo"
+          echo "repo=docker.io/$repo" >> "$GITHUB_OUTPUT"
       - name: Download the Weaviate image, with retries
-        run: ./pull_image.sh "docker.io/semitechnologies/weaviate:$weaviate_version"
+        run: ./pull_image.sh "${{ steps.repo.outputs.repo }}:$weaviate_version"
       - name: Resolve the real version behind the tag
         id: real-version
         uses: weaviate/github-common-actions/.github/actions/weaviate-version-in-image@main
         with:
           image_tag: ${{ env.weaviate_version }}
+          registry: ${{ steps.repo.outputs.repo }}
   run-with-async-indexing:
     needs: weaviate-version-information
     # GCP access in tests.yaml is via Workload Identity Federation (GitHub OIDC),
