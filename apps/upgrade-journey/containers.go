@@ -6,6 +6,7 @@ import (
 	"io"
 	"log"
 	"os"
+	"os/exec"
 	"path"
 	"strings"
 	"time"
@@ -22,6 +23,9 @@ var counter int
 const (
 	telemetrySinkHost = "telemetry-sink"
 	telemetryURL      = "http://" + telemetrySinkHost + ":8080/weaviate-telemetry"
+
+	// must match apps/telemetry-sink/Dockerfile
+	telemetrySinkBaseImage = "python:3.10-slim-bookworm"
 
 	// TELEMETRY_URL landed in this version; older nodes cannot be redirected
 	telemetryMinMajor = 1
@@ -126,6 +130,11 @@ func (c *cluster) startNetwork(ctx context.Context) error {
 
 // startTelemetrySink must run before any Weaviate container, which pushes on boot.
 func (c *cluster) startTelemetrySink(ctx context.Context) error {
+	// The build uses a local base image, and does not retry a failed download.
+	if err := pullImage(ctx, telemetrySinkBaseImage); err != nil {
+		return err
+	}
+
 	container, err := testcontainers.GenericContainer(ctx, testcontainers.GenericContainerRequest{
 		ContainerRequest: testcontainers.ContainerRequest{
 			FromDockerfile: testcontainers.FromDockerfile{
@@ -161,14 +170,13 @@ func (c *cluster) startWeaviateNode(ctx context.Context, nodeId int, version str
 	}
 
 	containerLogger := stdoutLogConsumer{}
-	image := fmt.Sprintf("semitechnologies/weaviate:%s", version)
 	telemetryDisable, telemetryPush := telemetryFor(version)
 	container, err := testcontainers.GenericContainer(ctx, testcontainers.GenericContainerRequest{
 		Logger: log.Default(),
 		ContainerRequest: testcontainers.ContainerRequest{
 			Name:         fmt.Sprintf("%s-%d", c.hostname(nodeId), counter),
 			Hostname:     c.hostname(nodeId),
-			Image:        image,
+			Image:        weaviateImage(version),
 			Cmd:          []string{"--host", "0.0.0.0", "--port", "8080", "--scheme", "http"},
 			Networks:     []string{c.networkName},
 			ExposedPorts: []string{fmt.Sprintf("%d:8080", 8080+nodeId)},
@@ -215,6 +223,21 @@ func (c *cluster) startWeaviateNode(ctx context.Context, nodeId int, version str
 	}
 
 	return container, nil
+}
+
+func weaviateImage(version string) string {
+	return fmt.Sprintf("semitechnologies/weaviate:%s", version)
+}
+
+// pullImage retries a failed download. testcontainers gives up on the first HTTP
+// 500, which the Docker daemon answers when it cannot reach Docker Hub.
+func pullImage(ctx context.Context, image string) error {
+	cmd := exec.CommandContext(ctx, "../../pull_image.sh", image)
+	cmd.Stdout, cmd.Stderr = os.Stdout, os.Stderr
+	if err := cmd.Run(); err != nil {
+		return fmt.Errorf("pull %s: %w", image, err)
+	}
+	return nil
 }
 
 func (c *cluster) hostname(nodeId int) string {

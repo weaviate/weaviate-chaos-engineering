@@ -2,6 +2,8 @@
 
 set -euo pipefail
 
+source "$(dirname "${BASH_SOURCE[0]}")/docker_retry.sh"
+
 # Configuration
 readonly DATASET="${DATASET:-sift-128-euclidean}"
 readonly DISTANCE="${DISTANCE:-l2-squared}"

@@ -16,7 +16,6 @@ function restart() {
 function validateObjects() {
   echo "Validate objects ..."
   ( docker container rm -f cluster_healthy &>/dev/null )
-  ( cd apps/upgrade-single-node/ && docker build --build-arg APP_NAME=cluster_healthy -t cluster_healthy . || true )
   if docker run --network host -v "$PWD/workdir/:/workdir/data" --name cluster_healthy -t cluster_healthy; then
     echo "All objects read with consistency level ONE".
   else
@@ -29,6 +28,7 @@ echo "Building all required containers"
 ( cd apps/upgrade-single-node/ && docker build --build-arg APP_NAME=generator -t generator . )
 ( cd apps/upgrade-single-node/ && docker build --build-arg APP_NAME=importer -t importer . )
 ( cd apps/upgrade-single-node/ && docker build --build-arg APP_NAME=importer_additional -t importer_additional . )
+( cd apps/upgrade-single-node/ && docker build --build-arg APP_NAME=cluster_healthy -t cluster_healthy . )
 
 sudo rm -rf apps/weaviate/data* || true  
 sudo rm -rf workdir || true

@@ -2,6 +2,8 @@
 
 set -eou pipefail
 
+source "$(dirname "${BASH_SOURCE[0]}")/../../docker_retry.sh"
+
 weaviate_version=$WEAVIATE_VERSION
 
 function echo_green() {

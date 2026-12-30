@@ -1,0 +1,57 @@
+name: 'Docker Hub Login'
+description: 'Logs in to Docker Hub, and tries again up to three times when that fails'
+
+inputs:
+  connection_id:
+    description: 'The DOCKERHUB_OIDC_CONNECTIONID secret. OIDC needs no password'
+    required: true
+
+# An action cannot loop over a step, so each attempt is written out. The waits are those of docker_retry.sh.
+runs:
+  using: composite
+  steps:
+    - name: Log in
+      id: first
+      continue-on-error: true
+      uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+      env:
+        DOCKERHUB_OIDC_CONNECTIONID: ${{ inputs.connection_id }}
+      with:
+        username: semitechnologies
+    - name: Wait 10s
+      if: steps.first.outcome == 'failure'
+      shell: bash
+      run: sleep 10
+    - name: Log in
+      id: second
+      if: steps.first.outcome == 'failure'
+      continue-on-error: true
+      uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+      env:
+        DOCKERHUB_OIDC_CONNECTIONID: ${{ inputs.connection_id }}
+      with:
+        username: semitechnologies
+    - name: Wait 30s
+      if: steps.second.outcome == 'failure'
+      shell: bash
+      run: sleep 30
+    - name: Log in
+      id: third
+      if: steps.second.outcome == 'failure'
+      continue-on-error: true
+      uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+      env:
+        DOCKERHUB_OIDC_CONNECTIONID: ${{ inputs.connection_id }}
+      with:
+        username: semitechnologies
+    - name: Wait 60s
+      if: steps.third.outcome == 'failure'
+      shell: bash
+      run: sleep 60
+    - name: Log in
+      if: steps.third.outcome == 'failure'
+      uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+      env:
+        DOCKERHUB_OIDC_CONNECTIONID: ${{ inputs.connection_id }}
+      with:
+        username: semitechnologies

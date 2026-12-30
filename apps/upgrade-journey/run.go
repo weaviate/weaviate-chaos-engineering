@@ -13,6 +13,7 @@ import (
 
 	"github.com/cenkalti/backoff/v4"
 	"github.com/google/uuid"
+	"github.com/testcontainers/testcontainers-go"
 	"github.com/weaviate/weaviate-go-client/v5/weaviate"
 	"github.com/weaviate/weaviate-go-client/v5/weaviate/filters"
 	"github.com/weaviate/weaviate-go-client/v5/weaviate/graphql"
@@ -20,8 +21,9 @@ import (
 )
 
 var (
-	versions       []string
-	objectsCreated = 0
+	versions         []string
+	objectsCreated   = 0
+	verifyRetryDelay = time.Second
 )
 
 func main() {
@@ -44,6 +46,10 @@ func main() {
 	var err error
 	numNodes, err := strconv.Atoi(nodes)
 	if err != nil {
+		log.Fatal(err)
+	}
+
+	if err := pullImage(ctx, testcontainers.ReaperDefaultImage); err != nil {
 		log.Fatal(err)
 	}
 
@@ -73,17 +79,23 @@ func main() {
 	client := weaviate.New(cfg)
 
 	if cluster, err := do(ctx, client, c); err != nil {
-		ctx := context.Background()
-		for _, c := range cluster.containers {
-			logReader, logErr := c.Logs(ctx)
-			if logErr != nil {
-				name, _ := c.Name(ctx)
-				log.Printf("can't get container %s logs, err: %v", name, logErr)
-				continue
-			}
-			io.Copy(os.Stdout, logReader)
-		}
+		printLogs(context.Background(), cluster.containers)
 		log.Fatal(err)
+	}
+}
+
+func printLogs(ctx context.Context, containers []testcontainers.Container) {
+	for _, c := range containers {
+		if c == nil {
+			continue // its start failed or was not reached
+		}
+		logReader, logErr := c.Logs(ctx)
+		if logErr != nil {
+			name, _ := c.Name(ctx)
+			log.Printf("can't get container %s logs, err: %v", name, logErr)
+			continue
+		}
+		io.Copy(os.Stdout, logReader)
 	}
 }
 
@@ -114,10 +126,13 @@ func do(ctx context.Context, client *weaviate.Client, c *cluster) (*cluster, err
 			return c, fmt.Errorf("import for version: %w", err)
 		}
 
-		backoff.Retry(
+		err := backoff.Retry(
 			func() error { return verify(ctx, client, i) },
-			backoff.WithMaxRetries(backoff.NewConstantBackOff(1*time.Second), 15),
+			backoff.WithMaxRetries(backoff.NewConstantBackOff(verifyRetryDelay), 15),
 		)
+		if err != nil {
+			return c, fmt.Errorf("verify %s: %w", version, err)
+		}
 
 		previousVersion = version
 	}
@@ -566,6 +581,11 @@ func importSourceObject(ctx context.Context, client *weaviate.Client,
 }
 
 func startOrUpgrade(ctx context.Context, c *cluster, i int, version string) error {
+	// The download runs first, so that no node is stopped while it is retried.
+	if err := pullImage(ctx, weaviateImage(version)); err != nil {
+		return err
+	}
+
 	if i == 0 {
 		return c.startAllNodes(ctx, version)
 	}

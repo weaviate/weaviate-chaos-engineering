@@ -2,6 +2,8 @@
 
 set -e
 
+source "$(dirname "${BASH_SOURCE[0]}")/docker_retry.sh"
+
 echo "Building all required containers"
 ( cd apps/server-side-batching-with-rolling-restart/py && docker build -t server_side_batching_with_rolling_restart . )
 
