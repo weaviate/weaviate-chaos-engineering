@@ -34,6 +34,7 @@ docker run \
   --network host \
   --rm -t -d \
   -e "WEAVIATE_VERSION=$WEAVIATE_VERSION" \
+  -e "WEAVIATE_REPO=${WEAVIATE_REPO:-}" \
   -e "DISABLE_TELEMETRY=${DISABLE_TELEMETRY:-true}" \
   -e "TELEMETRY_URL=${TELEMETRY_URL:-}" \
   -v "$PWD:$PWD" \

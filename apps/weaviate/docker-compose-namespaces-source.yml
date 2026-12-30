@@ -18,7 +18,7 @@ services:
     - http
     - --write-timeout
     - 600s
-    image: semitechnologies/weaviate:$WEAVIATE_VERSION
+    image: ${WEAVIATE_REPO:-semitechnologies/weaviate}:$WEAVIATE_VERSION
     ports:
     - 18080:8080
     - 18090:50051

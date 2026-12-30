@@ -10,7 +10,7 @@ services:
     - '8080'
     - --scheme
     - http
-    image: semitechnologies/weaviate:$WEAVIATE_VERSION
+    image: ${WEAVIATE_REPO:-semitechnologies/weaviate}:$WEAVIATE_VERSION
     ports:
     - 8080:8080
     - 6060:6060
@@ -52,7 +52,7 @@ services:
     - '8080'
     - --scheme
     - http
-    image: semitechnologies/weaviate:$WEAVIATE_VERSION
+    image: ${WEAVIATE_REPO:-semitechnologies/weaviate}:$WEAVIATE_VERSION
     ports:
     - 8081:8080
     - 6061:6060
@@ -95,7 +95,7 @@ services:
     - '8080'
     - --scheme
     - http
-    image: semitechnologies/weaviate:$WEAVIATE_VERSION
+    image: ${WEAVIATE_REPO:-semitechnologies/weaviate}:$WEAVIATE_VERSION
     ports:
     - 8082:8080
     - 6062:6060

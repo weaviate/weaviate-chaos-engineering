@@ -278,3 +278,16 @@ func getTargetVersion(ctx context.Context, cl *cluster, version string) (string,
 	}
 	return meta.Version, nil
 }
+
+var releaseTag = regexp.MustCompile(`^(latest|[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta|rc)\.?[0-9]+)?)$`)
+
+// weaviateImage returns the image of a Weaviate version. Releases are in
+// semitechnologies/weaviate. A branch or PR image, which only the version under
+// test can be, is in the repo CI found it in and passes as WEAVIATE_REPO.
+func weaviateImage(version string) string {
+	repo := "semitechnologies/weaviate"
+	if r := os.Getenv("WEAVIATE_REPO"); r != "" && !releaseTag.MatchString(version) {
+		repo = r
+	}
+	return fmt.Sprintf("%s:%s", repo, version)
+}
