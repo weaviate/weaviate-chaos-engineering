@@ -75,7 +75,7 @@ func TestDeleteAllClasses(t *testing.T) {
 	require.NoError(t, err)
 }
 
-func TestModuleSettings_v1_20(t *testing.T) {
+func TestModuleSettings_v1_25(t *testing.T) {
 	ctx := context.Background()
 	client, err := wvt.NewClient(getClientConfig())
 	require.NoError(t, err)
@@ -142,7 +142,7 @@ func TestModuleSettings_v1_20(t *testing.T) {
 	createClass(ctx, t, client, testSchema)
 }
 
-func TestModuleNamedVectorsSettings_v1_24(t *testing.T) {
+func TestModuleNamedVectorsSettings_v1_25(t *testing.T) {
 	ctx := context.Background()
 	client, err := wvt.NewClient(getClientConfig())
 	require.NoError(t, err)
