@@ -1,13 +1,13 @@
 module counting
 
-go 1.19
+go 1.25.0
 
 require (
 	github.com/go-openapi/strfmt v0.21.3
 	github.com/google/uuid v1.3.0
 	github.com/weaviate/weaviate v1.17.2
 	github.com/weaviate/weaviate-go-client/v4 v4.6.1
-	golang.org/x/sync v0.0.0-20220722155255-886fb9371eb4
+	golang.org/x/sync v0.21.0
 )
 
 require (
@@ -30,7 +30,7 @@ require (
 	go.mongodb.org/mongo-driver v1.11.0 // indirect
 	golang.org/x/net v0.4.0 // indirect
 	golang.org/x/oauth2 v0.0.0-20220822191816-0ebed06d0094 // indirect
-	golang.org/x/text v0.5.0 // indirect
+	golang.org/x/text v0.39.0 // indirect
 	google.golang.org/appengine v1.6.7 // indirect
 	google.golang.org/protobuf v1.28.0 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
