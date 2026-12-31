@@ -52,7 +52,7 @@ jobs:
     outputs:
       real_version: ${{ steps.weaviate-version-from-image.outputs.weaviate_version }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
         with:
@@ -295,7 +295,7 @@ jobs:
     if: ${{ github.event.inputs.test_to_run == 'filter-memory-leak' || github.event.inputs.test_to_run == '' }}
     runs-on: ubicloud-standard-2
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -316,7 +316,7 @@ jobs:
       REQUIRED_RECALL: 0.999
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -338,7 +338,7 @@ jobs:
         if: always()
         run: ./cleanup_aws_resources.sh
       - id: 'upload-files'
-        uses: 'google-github-actions/upload-cloud-storage@v3'
+        uses: 'google-github-actions/upload-cloud-storage@v4'
         with:
           path: 'results'
           destination: 'ann-pipelines/github-action-runs'
@@ -356,7 +356,7 @@ jobs:
       REQUIRED_RECALL: 0.965
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -378,7 +378,7 @@ jobs:
         if: always()
         run: ./cleanup_aws_resources.sh
       - id: 'upload-files'
-        uses: 'google-github-actions/upload-cloud-storage@v3'
+        uses: 'google-github-actions/upload-cloud-storage@v4'
         with:
           path: 'results'
           destination: 'ann-pipelines/github-action-runs'
@@ -397,7 +397,7 @@ jobs:
       QUANTIZATION: pq
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -419,7 +419,7 @@ jobs:
         if: always()
         run: ./cleanup_aws_resources.sh
       - id: 'upload-files'
-        uses: 'google-github-actions/upload-cloud-storage@v3'
+        uses: 'google-github-actions/upload-cloud-storage@v4'
         with:
           path: 'results'
           destination: 'ann-pipelines/github-action-runs'
@@ -439,7 +439,7 @@ jobs:
       QUANTIZATION: sq
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -461,7 +461,7 @@ jobs:
         if: always()
         run: ./cleanup_aws_resources.sh
       - id: 'upload-files'
-        uses: 'google-github-actions/upload-cloud-storage@v3'
+        uses: 'google-github-actions/upload-cloud-storage@v4'
         with:
           path: 'results'
           destination: 'ann-pipelines/github-action-runs'
@@ -480,7 +480,7 @@ jobs:
       QUANTIZATION: pq
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -502,7 +502,7 @@ jobs:
         if: always()
         run: ./cleanup_aws_resources.sh
       - id: 'upload-files'
-        uses: 'google-github-actions/upload-cloud-storage@v3'
+        uses: 'google-github-actions/upload-cloud-storage@v4'
         with:
           path: 'results'
           destination: 'ann-pipelines/github-action-runs'
@@ -522,7 +522,7 @@ jobs:
       QUANTIZATION: sq
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -544,7 +544,7 @@ jobs:
         if: always()
         run: ./cleanup_aws_resources.sh
       - id: 'upload-files'
-        uses: 'google-github-actions/upload-cloud-storage@v3'
+        uses: 'google-github-actions/upload-cloud-storage@v4'
         with:
           path: 'results'
           destination: 'ann-pipelines/github-action-runs'
@@ -565,7 +565,7 @@ jobs:
       QUANTIZATION: rq
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -595,7 +595,7 @@ jobs:
         if: always()
         run: ./cleanup_aws_resources.sh
       - id: 'upload-files'
-        uses: 'google-github-actions/upload-cloud-storage@v3'
+        uses: 'google-github-actions/upload-cloud-storage@v4'
         with:
           path: 'results'
           destination: 'ann-pipelines/github-action-runs'
@@ -614,7 +614,7 @@ jobs:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
       BOOT_DISK_SIZE: 50GB
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -636,7 +636,7 @@ jobs:
         if: ${{ always() || cancelled() }}
         run: ./cleanup_gcp_resources.sh
       - id: 'upload-files'
-        uses: 'google-github-actions/upload-cloud-storage@v3'
+        uses: 'google-github-actions/upload-cloud-storage@v4'
         with:
           path: 'results'
           destination: 'ann-pipelines/github-action-runs'
@@ -654,7 +654,7 @@ jobs:
       BOOT_DISK_SIZE: 50GB
       QUANTIZATION: pq
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -676,7 +676,7 @@ jobs:
         if: always()
         run: ./cleanup_gcp_resources.sh
       - id: 'upload-files'
-        uses: 'google-github-actions/upload-cloud-storage@v3'
+        uses: 'google-github-actions/upload-cloud-storage@v4'
         with:
           path: 'results'
           destination: 'ann-pipelines/github-action-runs'
@@ -696,7 +696,7 @@ jobs:
       BOOT_DISK_SIZE: 50GB
       QUANTIZATION: rq
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -725,7 +725,7 @@ jobs:
         if: always()
         run: ./cleanup_gcp_resources.sh
       - id: 'upload-files'
-        uses: 'google-github-actions/upload-cloud-storage@v3'
+        uses: 'google-github-actions/upload-cloud-storage@v4'
         with:
           path: 'results'
           destination: 'ann-pipelines/github-action-runs'
@@ -747,7 +747,7 @@ jobs:
       BOOT_DISK_SIZE: 50GB
       MULTIVECTOR_DATASET: true
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -769,7 +769,7 @@ jobs:
         if: always()
         run: ./cleanup_gcp_resources.sh
       - id: 'upload-files'
-        uses: 'google-github-actions/upload-cloud-storage@v3'
+        uses: 'google-github-actions/upload-cloud-storage@v4'
         with:
           path: 'results'
           destination: 'ann-pipelines/github-action-runs'
@@ -789,7 +789,7 @@ jobs:
       MULTIVECTOR_DATASET: true
       QUANTIZATION: pq
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -811,7 +811,7 @@ jobs:
         if: always()
         run: ./cleanup_gcp_resources.sh
       - id: 'upload-files'
-        uses: 'google-github-actions/upload-cloud-storage@v3'
+        uses: 'google-github-actions/upload-cloud-storage@v4'
         with:
           path: 'results'
           destination: 'ann-pipelines/github-action-runs'
@@ -831,7 +831,7 @@ jobs:
       MULTIVECTOR_DATASET: true
       QUANTIZATION: sq
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -853,7 +853,7 @@ jobs:
         if: always()
         run: ./cleanup_gcp_resources.sh
       - id: 'upload-files'
-        uses: 'google-github-actions/upload-cloud-storage@v3'
+        uses: 'google-github-actions/upload-cloud-storage@v4'
         with:
           path: 'results'
           destination: 'ann-pipelines/github-action-runs'
@@ -873,7 +873,7 @@ jobs:
       MULTIVECTOR_DATASET: true
       QUANTIZATION: rq
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -902,7 +902,7 @@ jobs:
         if: always()
         run: ./cleanup_gcp_resources.sh
       - id: 'upload-files'
-        uses: 'google-github-actions/upload-cloud-storage@v3'
+        uses: 'google-github-actions/upload-cloud-storage@v4'
         with:
           path: 'results'
           destination: 'ann-pipelines/github-action-runs'
@@ -923,7 +923,7 @@ jobs:
       MULTIVECTOR_DATASET: true
       MULTIVECTOR_IMPLEMENTATION: muvera
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -954,7 +954,7 @@ jobs:
         run: ./cleanup_gcp_resources.sh
 
       - id: 'upload-files'
-        uses: 'google-github-actions/upload-cloud-storage@v3'
+        uses: 'google-github-actions/upload-cloud-storage@v4'
         with:
           path: 'results'
           destination: 'ann-pipelines/github-action-runs'
@@ -976,7 +976,7 @@ jobs:
       MULTIVECTOR_DATASET: true
       MULTIVECTOR_IMPLEMENTATION: muvera
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -1001,7 +1001,7 @@ jobs:
         run: ./cleanup_gcp_resources.sh
 
       - id: 'upload-files'
-        uses: 'google-github-actions/upload-cloud-storage@v3'
+        uses: 'google-github-actions/upload-cloud-storage@v4'
         with:
           path: 'results'
           destination: 'ann-pipelines/github-action-runs'
@@ -1023,7 +1023,7 @@ jobs:
       MULTIVECTOR_DATASET: true
       MULTIVECTOR_IMPLEMENTATION: muvera
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -1056,7 +1056,7 @@ jobs:
         run: ./cleanup_gcp_resources.sh
 
       - id: 'upload-files'
-        uses: 'google-github-actions/upload-cloud-storage@v3'
+        uses: 'google-github-actions/upload-cloud-storage@v4'
         with:
           path: 'results'
           destination: 'ann-pipelines/github-action-runs'
@@ -1070,7 +1070,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1094,7 +1094,7 @@ jobs:
       MINIMUM_WEAVIATE_VERSION: 1.22.0
       ASYNC_INDEXING: ${{ inputs.async_indexing || 'true' }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1102,7 +1102,7 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version: '1.24'
       - name: Login to Docker Hub
@@ -1123,7 +1123,7 @@ jobs:
       NUM_NODES: 3
       MINIMUM_WEAVIATE_VERSION: 1.22.0
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1131,7 +1131,7 @@ jobs:
       #     polarsignals_cloud_token: ${{ secrets.POLARSIGNALS_TOKEN }}
       #     labels: 'job=${{ github.job }};gh_run_id=${{ github.run_id }}'
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version: '1.24'
       - name: Login to Docker Hub
@@ -1150,7 +1150,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1173,7 +1173,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1194,7 +1194,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1215,7 +1215,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1236,7 +1236,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1257,7 +1257,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1278,7 +1278,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1299,7 +1299,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1320,7 +1320,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1341,7 +1341,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1362,7 +1362,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1383,7 +1383,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -1399,7 +1399,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1423,7 +1423,7 @@ jobs:
     env:
       WEAVIATE_LICENSE_KEY: ${{secrets.WEAVIATE_LICENSE_KEY}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -1448,7 +1448,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1469,7 +1469,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1490,7 +1490,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1511,7 +1511,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1532,7 +1532,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1553,7 +1553,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1575,7 +1575,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -1592,7 +1592,7 @@ jobs:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
       ASYNC_INDEXING: 'false' # This test is not compatible with async indexing
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1613,7 +1613,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1634,7 +1634,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1655,7 +1655,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1682,7 +1682,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1709,7 +1709,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1735,7 +1735,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1756,7 +1756,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1778,7 +1778,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1800,7 +1800,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -1822,7 +1822,7 @@ jobs:
   #   name: Compare REST and GraphQL while crashing
   #   runs-on: ubicloud-standard-4
   #   steps:
-  #     - uses: actions/checkout@v5
+  #     - uses: actions/checkout@v7
   #     - name: Login to Docker Hub
   #       uses: ./.github/actions/docker-hub-login
   #       with:
@@ -1840,10 +1840,10 @@ jobs:
       NUM_NODES: 1
       MINIMUM_WEAVIATE_VERSION: 1.25.0
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version: '1.20'
       - name: Login to Docker Hub
@@ -1872,7 +1872,7 @@ jobs:
           MEMBERLIST_FAST_FAILURE_DETECTION: true
           ASYNC_INDEXING: false
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -1948,7 +1948,7 @@ jobs:
           python3 additional_checks.py
       - name: Archive logs
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: upgrade-journey-raft-${{ inputs.lsm_access_strategy }}-logs
           path: |
@@ -1975,7 +1975,7 @@ jobs:
           MEMBERLIST_FAST_FAILURE_DETECTION: true
           ASYNC_INDEXING: false
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -2064,7 +2064,7 @@ jobs:
           python3 additional_checks.py
       - name: Archive logs
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: upgrade-journey-raft-${{ inputs.lsm_access_strategy }}-logs
           path: |
@@ -2090,7 +2090,7 @@ jobs:
           MEMBERLIST_FAST_FAILURE_DETECTION: true
           ASYNC_INDEXING: false
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -2133,7 +2133,7 @@ jobs:
           ./scripts/metadata_only_voters_check.sh
       - name: Archive logs
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: upgrade-journey-raft-metadata-only-voters-${{ inputs.lsm_access_strategy }}-logs
           path: apps/upgrade-journey-raft/logs/
@@ -2155,7 +2155,7 @@ jobs:
           MEMBERLIST_FAST_FAILURE_DETECTION: true
           ASYNC_INDEXING: ${{ inputs.async_indexing || 'true' }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -2341,7 +2341,7 @@ jobs:
           python3 additional_check_roles.py --api-key ${{ env.WEAVIATE_API_KEY }}
       - name: Archive logs
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: rbac-upgrade-journey-${{ inputs.lsm_access_strategy }}-logs
           path: |
@@ -2357,7 +2357,7 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -2386,7 +2386,7 @@ jobs:
       UPDATE_ITERATIONS: "10"
       REQUIRED_RECALL: "0.992"
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       # - name: Polar Signals Continuous Profiling
       #   uses: polarsignals/gh-actions-ps-profiling@v0.0.1
@@ -2408,14 +2408,14 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
         with:
           connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version: '1.22'
       - name: Run reindexing chaos tests
@@ -2430,14 +2430,14 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
         with:
           connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version: '1.22'
       - name: Run upgrade journey object nested properties tests
@@ -2452,14 +2452,14 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
         with:
           connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version: '1.22'
       - name: Run compaction-optimization chaos tests
@@ -2476,10 +2476,10 @@ jobs:
       MINIMUM_WEAVIATE_VERSION: 1.25.0
       NUM_NODES: 1
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version: '1.24'
       - name: Login to Docker Hub
@@ -2501,10 +2501,10 @@ jobs:
       MINIMUM_WEAVIATE_VERSION: 1.25.0
       NUM_NODES: 3
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version: '1.24'
       - name: Login to Docker Hub
@@ -2525,14 +2525,14 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
         with:
           connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version: '1.22'
       - name: Run tombstones-cleanup-while-crash chaos tests
@@ -2548,14 +2548,14 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
         with:
           connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version: '1.22'
       - name: Run condensing-while-crash chaos tests
@@ -2571,14 +2571,14 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
         with:
           connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version: '1.22'
       - name: Run hnsw-snapshotting-while-crash chaos tests
@@ -2599,7 +2599,7 @@ jobs:
           PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
           ASYNC_INDEXING: ${{ inputs.async_indexing }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -2626,7 +2626,7 @@ jobs:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
       ASYNC_INDEXING: true
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -2650,14 +2650,14 @@ jobs:
     runs-on: ubicloud-standard-2
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
         with:
           connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version: '1.25'
       - name: Module conflicting vectorizer settings tests
@@ -2669,7 +2669,7 @@ jobs:
           bash ./test.sh
       - name: Archive logs
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: module-conflicting-vectorizer-settings-${{ inputs.lsm_access_strategy }}-logs
           path: |
@@ -2685,14 +2685,14 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
         with:
           connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version: '1.25'
       - name: Setup 3-node Weaviate cluster with model2vec
@@ -2708,7 +2708,7 @@ jobs:
         run: apps/alter_schema_operations/alter_schema_drop_property_index.sh
       - name: Archive logs
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: alter-schema-drop-property-index-${{ inputs.lsm_access_strategy }}-logs
           path: |
@@ -2724,14 +2724,14 @@ jobs:
     env:
       PERSISTENCE_LSM_ACCESS_STRATEGY: ${{inputs.lsm_access_strategy}}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
         with:
           connection_id: ${{ secrets.DOCKERHUB_OIDC_CONNECTIONID }}
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version: '1.25'
       - name: Setup 3-node Weaviate cluster with model2vec
@@ -2747,7 +2747,7 @@ jobs:
         run: apps/alter_schema_operations/alter_schema_drop_vector_index.sh
       - name: Archive logs
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: alter-schema-drop-vector-index-${{ inputs.lsm_access_strategy }}-logs
           path: |
@@ -2812,7 +2812,7 @@ jobs:
           ${{ needs.newer-or-equal-than-1_36.outputs.check != 'true' && 'HNSW_STARTUP_WAIT_FOR_VECTOR_CACHE: true' || '' }}
       # Only include HNSW_STARTUP_WAIT_FOR_VECTOR_CACHE and DISABLE_LAZY_LOAD_SHARDS if version is older than 1.36.0
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -2849,7 +2849,7 @@ jobs:
           action: stop
       - name: Archive logs
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: mt-tenant-activation-latency-${{ inputs.lsm_access_strategy }}-logs
           path: |
@@ -2892,7 +2892,7 @@ jobs:
           ${{ needs.newer-or-equal-than-1_36.outputs.check != 'true' && 'DISABLE_LAZY_LOAD_SHARDS: true' || '' }}
           ${{ needs.newer-or-equal-than-1_36.outputs.check != 'true' && 'HNSW_STARTUP_WAIT_FOR_VECTOR_CACHE: true' || '' }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -2930,7 +2930,7 @@ jobs:
           action: stop
       - name: Archive logs
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: rolling-restart-highly-available-qps-benchmark-${{ inputs.lsm_access_strategy }}-logs
           path: |
@@ -2974,7 +2974,7 @@ jobs:
           ${{ needs.newer-or-equal-than-1_36.outputs.check != 'true' && 'DISABLE_LAZY_LOAD_SHARDS: true' || '' }}
           ${{ needs.newer-or-equal-than-1_36.outputs.check != 'true' && 'HNSW_STARTUP_WAIT_FOR_VECTOR_CACHE: true' || '' }}      
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/free-disk-space
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
@@ -3012,7 +3012,7 @@ jobs:
           action: stop
       - name: Archive logs
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: single-pod-restart-highly-available-${{ inputs.lsm_access_strategy }}-logs
           path: |

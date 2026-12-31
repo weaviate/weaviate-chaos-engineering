@@ -10,7 +10,7 @@ jobs:
     name: Telemetry configuration
     runs-on: ubicloud-standard-2
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ubicloud/setup-python@v5
         with:
           python-version: "3.11"
@@ -24,15 +24,15 @@ jobs:
     name: Docker download retries
     runs-on: ubicloud-standard-2
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Check that only downloads and builds are retried
         run: ./docker_retry_test.sh
   journey-unit-tests:
     name: Unit tests of the upgrade and downgrade journeys
     runs-on: ubicloud-standard-2
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-go@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version: '1.24'
       - run: go test .
@@ -43,5 +43,5 @@ jobs:
     name: Python formatting (black)
     runs-on: ubicloud-standard-2
     steps:
-      - uses: actions/checkout@v5
-      - uses: psf/black@26.1.0
+      - uses: actions/checkout@v7
+      - uses: psf/black@26.12.0

@@ -36,7 +36,7 @@ jobs:
   checkout:
     runs-on: ubicloud-standard-2
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
   weaviate-version-information:
     runs-on: ubicloud-standard-2
     permissions:
@@ -53,7 +53,7 @@ jobs:
         run: |
           echo "Running chaos pipelines against Weaviate version: $weaviate_version" >> $GITHUB_STEP_SUMMARY
           echo "weaviate_version=${{ env.weaviate_version }}" >> $GITHUB_OUTPUT
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Login to Docker Hub
         uses: ./.github/actions/docker-hub-login
         with:
@@ -118,7 +118,7 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - id: 'gcs_auth'
         name: 'Authenticate to Google Cloud (Workload Identity Federation)'
         uses: 'google-github-actions/auth@v3'
@@ -129,7 +129,7 @@ jobs:
       - name: 'Set up Cloud SDK'
         uses: 'google-github-actions/setup-gcloud@v3'
       - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v5
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           aws-access-key-id: ${{secrets.AWS_ACCESS_KEY}}
           aws-secret-access-key: ${{secrets.AWS_SECRET_ACCESS_KEY}}
@@ -146,7 +146,7 @@ jobs:
       SLACK_CHANNEL: 'C074U2W8FU3'
     steps:
       - name: Send Slack message
-        uses: slackapi/slack-github-action@v2.1.1
+        uses: slackapi/slack-github-action@v4.1.0
         with:
           webhook-type: webhook-trigger
           # This data has been defined as a Workflow in the slack channel chaos-pipeline
