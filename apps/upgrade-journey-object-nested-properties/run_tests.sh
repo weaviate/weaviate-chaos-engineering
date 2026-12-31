@@ -5,6 +5,8 @@ set -eou pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/../../docker_retry.sh"
 
 weaviate_version=$WEAVIATE_VERSION
+# the older versions this test starts are releases, which the compose files default to
+weaviate_repo=$("$(dirname "${BASH_SOURCE[0]}")/../weaviate/weaviate_repo.sh" "$weaviate_version")
 
 function echo_green() {
   green='\033[0;32m'
@@ -61,12 +63,12 @@ function upgrade_journey_test() {
 
   echo "Start Weaviate with fixed image"
 
-  DOCKER_COMPOSE_VERSION=$weaviate_version docker compose -f docker-compose-$compose_type.yml up -d
+  DOCKER_COMPOSE_REPO=$weaviate_repo DOCKER_COMPOSE_VERSION=$weaviate_version docker compose -f docker-compose-$compose_type.yml up -d
   wait_weaviates $compose_type
 
   go test -count 1 -v -run TestRangeFiltersExists ./
 
-  DOCKER_COMPOSE_VERSION=$weaviate_version docker compose -f docker-compose-$compose_type.yml stop
+  DOCKER_COMPOSE_REPO=$weaviate_repo DOCKER_COMPOSE_VERSION=$weaviate_version docker compose -f docker-compose-$compose_type.yml stop
 }
 
 function upgrade_journey_with_fixed_image_test() {
@@ -94,12 +96,12 @@ function upgrade_journey_with_fixed_image_test() {
 
   echo "Start Weaviate with fixed image"
 
-  DOCKER_COMPOSE_VERSION=$weaviate_version docker compose -f docker-compose-$compose_type.yml up -d
+  DOCKER_COMPOSE_REPO=$weaviate_repo DOCKER_COMPOSE_VERSION=$weaviate_version docker compose -f docker-compose-$compose_type.yml up -d
   wait_weaviates $compose_type
 
   go test -count 1 -v -run TestRangeFiltersExists ./
 
-  DOCKER_COMPOSE_VERSION=$weaviate_version docker compose -f docker-compose-$compose_type.yml stop
+  DOCKER_COMPOSE_REPO=$weaviate_repo DOCKER_COMPOSE_VERSION=$weaviate_version docker compose -f docker-compose-$compose_type.yml stop
 }
 
 echo_green "Starting journey tests"

@@ -22,5 +22,9 @@ apps/weaviate/backups*/
 apps/upgrade-journey-object-nested-properties/.docker_data
 apps/downgrade-journey-raft-schema-force-from-snapshot/data/
 apps/upgrade-journey/data/
+
+# local `go build` outputs; the journeys run with `go run .`
+apps/upgrade-journey/upgrade-journey
+apps/downgrade-journey-raft-schema-force-from-snapshot/downgrade-journey
 apps/module-conflicting-vectorizer-settings/data/
 apps/restart-highly-available-qps-benchmark/benchmark_results*

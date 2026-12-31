@@ -11,7 +11,7 @@ services:
     - http
     - --write-timeout=600s
     - --read-timeout=600s
-    image: semitechnologies/weaviate:$WEAVIATE_TEST_VERSION
+    image: ${WEAVIATE_TEST_REPO:-semitechnologies/weaviate}:$WEAVIATE_TEST_VERSION
     ports:
     - 8080:8080
     - 50051:50051
@@ -51,7 +51,7 @@ services:
       - http
       - --write-timeout=600s
       - --read-timeout=600s
-    image: semitechnologies/weaviate:$WEAVIATE_TEST_VERSION
+    image: ${WEAVIATE_TEST_REPO:-semitechnologies/weaviate}:$WEAVIATE_TEST_VERSION
     ports:
       - 8081:8080
       - 50052:50051
@@ -93,7 +93,7 @@ services:
       - http
       - --write-timeout=600s
       - --read-timeout=600s
-    image: semitechnologies/weaviate:$WEAVIATE_TEST_VERSION
+    image: ${WEAVIATE_TEST_REPO:-semitechnologies/weaviate}:$WEAVIATE_TEST_VERSION
     ports:
       - 8082:8080
       - 50053:50051

@@ -43,7 +43,10 @@ echo "Building all required containers"
   --build-arg backend="s3" --build-arg expected_shard_count=2 . )
 
 export WEAVIATE_NODE_1_VERSION=$WEAVIATE_VERSION
+
+export WEAVIATE_NODE_1_REPO=$("$(dirname "${BASH_SOURCE[0]}")/apps/weaviate/weaviate_repo.sh" "$WEAVIATE_NODE_1_VERSION")
 export WEAVIATE_NODE_2_VERSION=$WEAVIATE_VERSION
+export WEAVIATE_NODE_2_REPO=$("$(dirname "${BASH_SOURCE[0]}")/apps/weaviate/weaviate_repo.sh" "$WEAVIATE_NODE_2_VERSION")
 
 export COMPOSE="apps/weaviate/docker-compose-backup.yml"
 

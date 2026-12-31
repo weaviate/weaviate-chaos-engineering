@@ -168,10 +168,6 @@ func (c *cluster) startWeaviateNode(ctx context.Context, nodeId int, version str
 	return container, nil
 }
 
-func weaviateImage(version string) string {
-	return fmt.Sprintf("semitechnologies/weaviate:%s", version)
-}
-
 // pullImage retries a failed download. testcontainers gives up on the first HTTP
 // 500, which the Docker daemon answers when it cannot reach Docker Hub.
 func pullImage(ctx context.Context, image string) error {

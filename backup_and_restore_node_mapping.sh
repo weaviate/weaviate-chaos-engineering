@@ -9,8 +9,12 @@ echo "Building all required containers"
   --build-arg backend="s3" --build-arg expected_shard_count=3 . )
 
 export WEAVIATE_NODE_1_VERSION=$WEAVIATE_VERSION
+
+export WEAVIATE_NODE_1_REPO=$("$(dirname "${BASH_SOURCE[0]}")/apps/weaviate/weaviate_repo.sh" "$WEAVIATE_NODE_1_VERSION")
 export WEAVIATE_NODE_2_VERSION=$WEAVIATE_VERSION
+export WEAVIATE_NODE_2_REPO=$("$(dirname "${BASH_SOURCE[0]}")/apps/weaviate/weaviate_repo.sh" "$WEAVIATE_NODE_2_VERSION")
 export WEAVIATE_NODE_3_VERSION=$WEAVIATE_VERSION
+export WEAVIATE_NODE_3_REPO=$("$(dirname "${BASH_SOURCE[0]}")/apps/weaviate/weaviate_repo.sh" "$WEAVIATE_NODE_3_VERSION")
 
 # Generate backup name
 BACKUP_NAME="$(date +%s)_node_mapping_test"

@@ -125,6 +125,7 @@ function run_tests() {
   local test_name="${2}"
   local verify_version="${3:-true}"
   export WEAVIATE_TEST_VERSION=$weaviate_version
+  export WEAVIATE_TEST_REPO=$("$(dirname "${BASH_SOURCE[0]}")/../weaviate/weaviate_repo.sh" "$weaviate_version")
   echo_yellow "Create collections on Weaviate v$weaviate_version"
 
   # each step pins its own version, so this is decided per step

@@ -45,7 +45,7 @@ You can also run the chaos pipeline for your public weaviate image. Follow the s
 1. Go to [Test Matrix](https://github.com/weaviate/weaviate-chaos-engineering/actions/workflows/matrix.yaml) workflow
 2. Click on "Run workflow"
 3. Choose `main` branch
-4. Enter the public docker image of your weaviate. (e.g: `semitechnologies/weaviate:1.25.29-6b28b2813`)
+4. Enter the tag of the public docker image of your weaviate. (e.g: `1.25.29-6b28b2813`). Branch and PR images are in `semitechnologies/weaviate-dev`, releases in `semitechnologies/weaviate`; the workflow finds the repo that has the tag.
 5. Start and observe the workflow
 
 ## Links

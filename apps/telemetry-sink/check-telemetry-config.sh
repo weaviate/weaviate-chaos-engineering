@@ -19,8 +19,10 @@ import yaml
 
 SINK = "telemetry-sink"
 SKIP = ("vendor/", "multi-tenancy-load-test/")
-# an image reference, not a beacon url such as weaviate://localhost/Thing/id
-IMAGE = re.compile(r"""[/"'\s]weaviate:[^/\s"']+""")
+# an image reference, not a beacon url such as weaviate://localhost/Thing/id: a literal
+# repo or a compose `${..._REPO:-default}` one. A Go file gets the image from a helper,
+# so it is matched on starting a container instead (rule 2).
+IMAGE = re.compile(r"""(?:[/"'\s]weaviate(?:-dev)?|\$\{\w+_REPO\b[^}]*\}):[^/\s"']+""")
 # pull_image.sh downloads the image it is given and starts nothing
 DOWNLOAD = re.compile(r"pull_image\.sh +\S+")
 URL = re.compile(r"""TELEMETRY_URL['"]?\s*[:=]\s*['"]?(\S*?://\S*?)['"\s,}]""", re.I)

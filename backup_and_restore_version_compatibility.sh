@@ -61,7 +61,10 @@ for pair in "${!filtered_version_pairs[@]}"; do
   restore_version=$(echo "${filtered_version_pairs[$pair]}" | cut -f2 -d+)
 
   export WEAVIATE_NODE_1_VERSION=$backup_version
+
+  export WEAVIATE_NODE_1_REPO=$("$(dirname "${BASH_SOURCE[0]}")/apps/weaviate/weaviate_repo.sh" "$WEAVIATE_NODE_1_VERSION")
   export WEAVIATE_NODE_2_VERSION=$restore_version
+  export WEAVIATE_NODE_2_REPO=$("$(dirname "${BASH_SOURCE[0]}")/apps/weaviate/weaviate_repo.sh" "$WEAVIATE_NODE_2_VERSION")
 
   export COMPOSE="apps/weaviate/docker-compose-backup.yml"
 
