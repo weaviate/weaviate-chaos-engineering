@@ -37,6 +37,9 @@ services:
       PERSISTENCE_LSM_ACCESS_STRATEGY: '${PERSISTENCE_LSM_ACCESS_STRATEGY}'
       DISABLE_TELEMETRY: '${DISABLE_TELEMETRY:-true}'
       TELEMETRY_URL: 'http://telemetry-sink:8080/weaviate-telemetry'
+    networks:
+      module_conflicting:
+        ipv4_address: 172.24.0.2
   weaviate-1:
     # weaviate-1 joins the cluster through weaviate-0 only once at startup, and
     # with RAFT_BOOTSTRAP_EXPECT=3 a missed join keeps the cluster from forming
@@ -79,6 +82,9 @@ services:
       PERSISTENCE_LSM_ACCESS_STRATEGY: '${PERSISTENCE_LSM_ACCESS_STRATEGY}'
       DISABLE_TELEMETRY: '${DISABLE_TELEMETRY:-true}'
       TELEMETRY_URL: 'http://telemetry-sink:8080/weaviate-telemetry'
+    networks:
+      module_conflicting:
+        ipv4_address: 172.24.0.3
   weaviate-2:
     # weaviate-2 joins the cluster through weaviate-0 only once at startup, and
     # with RAFT_BOOTSTRAP_EXPECT=3 a missed join keeps the cluster from forming
@@ -121,9 +127,26 @@ services:
       PERSISTENCE_LSM_ACCESS_STRATEGY: '${PERSISTENCE_LSM_ACCESS_STRATEGY}'
       DISABLE_TELEMETRY: '${DISABLE_TELEMETRY:-true}'
       TELEMETRY_URL: 'http://telemetry-sink:8080/weaviate-telemetry'
+    networks:
+      module_conflicting:
+        ipv4_address: 172.24.0.4
 
   telemetry-sink:
     extends:
       file: ../telemetry-sink/docker-compose.yml
       service: telemetry-sink
+    networks:
+      module_conflicting:
+        ipv4_address: 172.24.0.20
+
+# Fixed addresses: the pre-RAFT versions this test starts (1.20.0, 1.24.0) sync their
+# schema with each other at startup and die when the peer is not up yet. On the restart
+# Docker would otherwise hand weaviate-1 and weaviate-2 each other's address, which
+# memberlist on weaviate-0 rejects as a conflict and marks both nodes failed.
+networks:
+  module_conflicting:
+    name: module_conflicting
+    ipam:
+      config:
+        - subnet: 172.24.0.0/16
 ...
